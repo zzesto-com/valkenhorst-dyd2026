@@ -1,0 +1,29 @@
+# ─── macOS ─────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+Icon?
+._*
+
+# ─── Dropbox ──────────────────────────────────────────
+# Dropbox metadata + caches die je nooit in git wil
+.dropbox
+.dropbox.attr
+.dropbox.cache/
+*.dropbox
+
+# ─── Editor / IDE rotzooi ─────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Build / deps (mocht je later iets toevoegen) ─────
+node_modules/
+dist/
+.cache/
+
+# ─── Logs ─────────────────────────────────────────────
+*.log

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Werksessie Natuurinclusiviteit · Thuis in Valkenhorst</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  :root{
+    /* Valkenhorst tokens */
+    --olive:#4e6a3b;
+    --olive-dark:#3d5530;
+    --olive-darker:#2f4324;
+    --olive-light:#e9ede4;
+    --sage-bg:#eef0eb;
+    --card-bg:#dfe3d9;
+
+    --text:#1a1a1a;
+    --text-sub:#555;
+    --text-light:#888;
+    --white:#fff;
+    --border:#d8d8d8;
+    --border-soft:#e5e5e5;
+    --purple-line:#5b5ea6;
+
+    /* Fase-accenten — drie subtiele varianten, geen knalkleuren */
+    --f1-bg:#eef0eb;          /* sage — voorfase */
+    --f1-accent:#4e6a3b;
+    --f1-accent-dark:#3d5530;
+
+    --f2-bg:#f1ece2;          /* warm zand — ontwikkel */
+    --f2-accent:#7b6a45;
+    --f2-accent-dark:#5e5132;
+
+    --f3-bg:#e6ecec;          /* gedempt teal/petrol — gebruikersfase */
+    --f3-accent:#3a5f63;
+    --f3-accent-dark:#2c4a4d;
+
+    --max:1100px;
+  }
+
+  body{
+    font-family:'Lexend',sans-serif;
+    color:var(--text);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    font-weight:400;
+    line-height:1.5;
+    transition:background-color .35s ease;
+  }
+
+  /* Canvas-tint volgt actieve fase — heel licht, zodat witte cards visueel
+     'op' het canvas liggen i.p.v. randloos versmelten. */
+  body.fase-f1{background:#f4f6f0;}
+  body.fase-f2{background:#f6f1e7;}
+  body.fase-f3{background:#eef2f2;}
+
+  /* ============================================================
+     HEADER — wit, sticky, zoals thuisinvalkenhorst.nl
+     ============================================================ */
+  .site-header{
+    background:var(--white);
+    border-bottom:1px solid var(--border-soft);
+    position:sticky;top:0;z-index:100;
+  }
+  .site-header-inner{
+    max-width:var(--max);margin:0 auto;
+    padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .site-logo{
+    display:flex;align-items:center;gap:10px;
+    text-decoration:none;
+  }
+  .site-logo img{
+    height:48px;width:auto;display:block;
+  }
+  .site-logo-tag{
+    font-size:11px;font-weight:500;
+    color:var(--text-light);
+    letter-spacing:0.08em;text-transform:uppercase;
+    border-left:1px solid var(--border);
+    padding-left:10px;
+    line-height:1.2;
+  }
+  @media (max-width:560px){
+    .site-logo-tag{display:none;}
+  }
+  .site-nav{display:flex;align-items:center;gap:4px;}
+  .site-nav a{
+    font-size:13.5px;font-weight:400;color:var(--text);
+    text-decoration:none;padding:6px 10px;
+  }
+  .site-nav a.active{
+    font-weight:500;
+    border-bottom:3px solid var(--purple-line);
+    padding-bottom:3px;
+  }
+
+  /* ============================================================
+     HERO — donker-olive met foto-overlay (homepage-style)
+     ============================================================ */
+  .hero{
+    position:relative;
+    background:var(--olive-darker);
+    color:var(--white);
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute;inset:0;
+    background:
+      linear-gradient(
+        135deg,
+        rgba(47,67,36,0.55) 0%,
+        rgba(61,85,48,0.38) 50%,
+        rgba(47,67,36,0.58) 100%
+      ),
+      url('groen natuur verkeerstoren panorama lores.png') center/cover no-repeat;
+  }
+  /* lichte vignette onderaan voor leesbaarheid pill-tabs */
+  .hero::after{
+    content:'';
+    position:absolute;left:0;right:0;bottom:0;height:120px;
+    background:linear-gradient(to bottom, transparent, rgba(30,45,25,0.35));
+    z-index:1;pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;z-index:2;
+    max-width:var(--max);
+    margin:0 auto;
+    padding:64px 20px 56px;
+  }
+  .hero .eyebrow{
+    display:inline-block;
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    color:var(--white);
+    font-size:11px;font-weight:500;
+    letter-spacing:0.14em;text-transform:uppercase;
+    padding:6px 14px;border-radius:100px;
+    margin-bottom:20px;
+  }
+  .hero h1{
+    font-size:clamp(28px,4.2vw,42px);
+    font-weight:700;
+    line-height:1.15;
+    margin-bottom:14px;
+    max-width:720px;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .accent{color:#c8d4bc;font-weight:700;}
+  .hero p.lead{
+    font-size:16px;font-weight:300;line-height:1.65;
+    max-width:580px;opacity:0.92;
+  }
+
+  /* Fase-tabs onderaan hero */
+  .fase-tabs{
+    display:flex;gap:8px;flex-wrap:wrap;
+    margin-top:32px;
+  }
+  .fase-tab{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.2);
+    color:rgba(255,255,255,0.85);
+    padding:9px 18px;
+    border-radius:100px;
+    cursor:pointer;
+    font-size:13.5px;
+    font-family:'Lexend',sans-serif;
+    font-weight:500;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .fase-tab:hover{
+    background:rgba(255,255,255,0.16);
+    color:var(--white);
+  }
+  .fase-tab.active{
+    background:var(--white);
+    color:var(--olive-dark);
+    border-color:var(--white);
+    font-weight:600;
+  }
+  .fase-tab .ico{
+    margin-right:6px;
+    opacity:0.85;
+  }
+
+  /* ============================================================
+     CREDITS STRIP — onder hero, eert RVB + facilitator + sprekers
+     ============================================================ */
+  .credits-strip{
+    /* iets warmer/lichter dan hero-onderkant, zodat 'ie afsteekt */
+    background:#3d5530;
+    color:rgba(255,255,255,0.88);
+    border-top:1px solid rgba(255,255,255,0.10);
+  }
+  .credits-inner{
+    max-width:var(--max);margin:0 auto;
+    padding:11px 20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    align-items:center;
+  }
+  @media (max-width:720px){
+    .credits-inner{grid-template-columns:1fr;gap:8px;padding:10px 20px;}
+  }
+  .credit-block{
+    display:flex;align-items:baseline;gap:8px;
+    line-height:1.3;
+  }
+  .credit-label{
+    font-size:10px;font-weight:500;
+    letter-spacing:0.14em;text-transform:uppercase;
+    color:rgba(255,255,255,0.55);
+    white-space:nowrap;
+  }
+  .credit-value{
+    font-size:12.5px;font-weight:500;
+    color:var(--white);
+  }
+  .credit-value .sep{
+    opacity:0.45;margin:0 6px;font-weight:300;
+  }
+
+  /* ============================================================
+     INSTRUCTIE — sage strip met olive accent
+     ============================================================ */
+  .instructie-wrap{
+    max-width:var(--max);margin:0 auto;padding:32px 20px 0;
+  }
+  .instructie{
+    background:var(--olive-light);
+    border-left:4px solid var(--olive);
+    border-radius:0 6px 6px 0;
+    padding:18px 22px;
+    display:flex;gap:14px;align-items:flex-start;
+    font-size:14px;line-height:1.65;color:var(--text);
+  }
+  .instructie strong{
+    display:block;
+    font-size:14px;font-weight:600;
+    color:var(--olive-darker);
+    margin-bottom:4px;
+  }
+
+  /* ============================================================
+     MAIN
+     ============================================================ */
+  main{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:32px 20px 64px;
+  }
+
+  .fase-sectie{display:none;animation:fadeIn .35s ease;}
+  .fase-sectie.active{display:block;}
+  @keyframes fadeIn{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* Fase-header — subtiele gekleurde band, geen huge nummer */
+  .fase-header{
+    display:flex;align-items:flex-start;gap:18px;
+    padding:24px 26px;
+    border-radius:6px;
+    margin-bottom:24px;
+    border:1px solid var(--border-soft);
+  }
+  .fase-num{
+    font-size:34px;
+    font-weight:700;
+    line-height:1;
+    opacity:0.22;
+    flex-shrink:0;
+    letter-spacing:-0.02em;
+  }
+  .fase-info h2{
+    font-size:22px;font-weight:700;
+    margin-bottom:6px;
+    letter-spacing:-0.01em;
+  }
+  .fase-info p{
+    font-size:14px;font-weight:300;
+    line-height:1.65;
+    color:var(--text-sub);
+    max-width:780px;
+  }
+
+  /* ============================================================
+     ROL CARDS — wit, lichte shadow, radius 6
+     ============================================================ */
+  .rollen-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
+    gap:16px;
+    align-items:start;          /* << fix: cards rekken niet mee met buur-card */
+  }
+  @media (max-width:640px){
+    .rollen-grid{grid-template-columns:1fr;}
+  }
+
+  .rol-kaart{
+    background:var(--white);
+    border-radius:6px;
+    overflow:hidden;
+    border:1px solid rgba(0,0,0,0.06);
+    box-shadow:0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.04);
+    transition:box-shadow .15s, transform .15s;
+  }
+  .rol-kaart:hover{
+    box-shadow:0 2px 4px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08);
+  }
+
+  .rol-kaart-header{
+    padding:16px 20px;
+    display:flex;align-items:center;gap:14px;
+    cursor:pointer;
+  }
+  .rol-icon{
+    width:40px;height:40px;
+    border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;flex-shrink:0;
+  }
+  .rol-meta{flex:1;min-width:0;}
+  .rol-naam{
+    font-size:15px;font-weight:600;
+    color:var(--text);
+    letter-spacing:-0.005em;
+  }
+  .rol-label{
+    font-size:11px;font-weight:500;
+    letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--text-light);
+    margin-top:2px;
+  }
+  .toggle-btn{
+    margin-left:auto;flex-shrink:0;
+    background:none;
+    border:1.5px solid var(--olive);
+    color:var(--olive);
+    border-radius:4px;
+    padding:6px 14px;
+    font-size:12.5px;font-weight:600;
+    font-family:'Lexend',sans-serif;
+    cursor:pointer;
+    transition:background .15s,color .15s;
+  }
+  .toggle-btn:hover{
+    background:var(--olive);
+    color:var(--white);
+  }
+
+  .rol-kaart-body{
+    padding:0 20px 22px;
+    display:none;
+    border-top:1px solid var(--border-soft);
+    padding-top:18px;
+    margin-top:-2px;
+  }
+  .rol-kaart-body.open{display:block;animation:fadeIn .25s ease;}
+
+  .sectie-label{
+    font-size:11px;font-weight:600;
+    letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--text-light);
+    margin-bottom:10px;
+    margin-top:18px;
+  }
+  .sectie-label:first-child{margin-top:0;}
+
+  .vraag-lijst{list-style:none;}
+  .vraag-lijst li{
+    font-size:13.5px;line-height:1.6;
+    color:var(--text);
+    padding:9px 0;
+    border-bottom:1px solid var(--border-soft);
+    display:flex;gap:10px;align-items:flex-start;
+  }
+  .vraag-lijst li:last-child{border-bottom:none;}
+  .vraag-lijst li::before{
+    content:'→';flex-shrink:0;
+    font-weight:600;
+    color:var(--olive);
+    opacity:0.55;
+    margin-top:0;
+  }
+
+  .actie-lijst{
+    list-style:none;
+    display:flex;flex-wrap:wrap;gap:6px;
+  }
+  .actie-lijst li{
+    background:var(--olive-light);
+    color:var(--olive-dark);
+    font-size:12.5px;font-weight:500;
+    padding:5px 12px;
+    border-radius:4px;
+    border:1px solid #d4ddc8;
+  }
+
+  .uitdaging-box{
+    background:var(--sage-bg);
+    border-left:3px solid var(--olive);
+    border-radius:0 4px 4px 0;
+    padding:14px 16px;
+    font-size:13.5px;line-height:1.6;
+    color:var(--text);
+  }
+  .uitdaging-box strong{
+    display:block;
+    font-size:11px;font-weight:600;
+    letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--olive-dark);
+    margin-bottom:6px;
+  }
+
+  /* ============================================================
+     FASE COLOR THEMING — subtiel
+     ============================================================ */
+  .f1 .fase-header{background:var(--f1-bg);}
+  .f1 .fase-num{color:var(--f1-accent);}
+  .f1 .fase-info h2{color:var(--f1-accent-dark);}
+  .f1 .rol-icon{background:var(--f1-bg);}
+  .f1 .vraag-lijst li::before{color:var(--f1-accent);}
+  .f1 .toggle-btn{border-color:var(--f1-accent);color:var(--f1-accent);}
+  .f1 .toggle-btn:hover{background:var(--f1-accent);color:var(--white);}
+  .f1 .actie-lijst li{background:var(--f1-bg);color:var(--f1-accent-dark);border-color:#d4ddc8;}
+  .f1 .uitdaging-box{background:var(--f1-bg);border-left-color:var(--f1-accent);}
+  .f1 .uitdaging-box strong{color:var(--f1-accent-dark);}
+
+  .f2 .fase-header{background:var(--f2-bg);}
+  .f2 .fase-num{color:var(--f2-accent);}
+  .f2 .fase-info h2{color:var(--f2-accent-dark);}
+  .f2 .rol-icon{background:var(--f2-bg);}
+  .f2 .vraag-lijst li::before{color:var(--f2-accent);}
+  .f2 .toggle-btn{border-color:var(--f2-accent);color:var(--f2-accent);}
+  .f2 .toggle-btn:hover{background:var(--f2-accent);color:var(--white);}
+  .f2 .actie-lijst li{background:var(--f2-bg);color:var(--f2-accent-dark);border-color:#e3dac3;}
+  .f2 .uitdaging-box{background:var(--f2-bg);border-left-color:var(--f2-accent);}
+  .f2 .uitdaging-box strong{color:var(--f2-accent-dark);}
+
+  .f3 .fase-header{background:var(--f3-bg);}
+  .f3 .fase-num{color:var(--f3-accent);}
+  .f3 .fase-info h2{color:var(--f3-accent-dark);}
+  .f3 .rol-icon{background:var(--f3-bg);}
+  .f3 .vraag-lijst li::before{color:var(--f3-accent);}
+  .f3 .toggle-btn{border-color:var(--f3-accent);color:var(--f3-accent);}
+  .f3 .toggle-btn:hover{background:var(--f3-accent);color:var(--white);}
+  .f3 .actie-lijst li{background:var(--f3-bg);color:var(--f3-accent-dark);border-color:#cdd8d9;}
+  .f3 .uitdaging-box{background:var(--f3-bg);border-left-color:var(--f3-accent);}
+  .f3 .uitdaging-box strong{color:var(--f3-accent-dark);}
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer.site-footer{
+    background:var(--sage-bg);
+    border-top:1px solid var(--border-soft);
+    padding:24px 20px;
+    text-align:center;
+    font-size:12px;
+    color:var(--text-light);
+    letter-spacing:0.02em;
+  }
+</style>
+</head>
+<body class="fase-f1">
+
+<!-- ========== HEADER ========== -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a href="https://www.thuisinvalkenhorst.nl" class="site-logo" target="_blank" rel="noopener">
+      <img src="logo-valkenhorst-DG.svg" alt="Thuis in Valkenhorst">
+      <span class="site-logo-tag">Dutch Young<br>Developers&nbsp;2026</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#" class="active">Thema: Natuurinclusiviteit</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">Dutch Young Developers 2026 · Case-study Valkenhorst</div>
+    <h1>Naar een <span class="accent">natuurinclusieve</span><br>gebiedsontwikkeling</h1>
+    <p class="lead">Drie groepen, drie fases. Verken jouw rol en verantwoordelijkheid in het bevorderen van natuur in de gebouwde omgeving.</p>
+    <div class="fase-tabs">
+      <button class="fase-tab active" onclick="toonFase('f1', this)">Voorfase</button>
+      <button class="fase-tab" onclick="toonFase('f2', this)">Ontwikkel &amp; Realiseer</button>
+      <button class="fase-tab" onclick="toonFase('f3', this)">Gebruikersfase</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CREDITS STRIP ========== -->
+<section class="credits-strip" aria-label="Initiatiefnemer en sprekers">
+  <div class="credits-inner">
+    <div class="credit-block">
+      <span class="credit-label">Initiatiefnemer</span>
+      <span class="credit-value">Rijksvastgoedbedrijf</span>
+    </div>
+    <div class="credit-block">
+      <span class="credit-label">Facilitator</span>
+      <span class="credit-value">Thomas Smit</span>
+    </div>
+    <div class="credit-block">
+      <span class="credit-label">Sprekers</span>
+      <span class="credit-value">Lodewijk Hoekstra<span class="sep">·</span>Harwil de Jonge</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INSTRUCTIE ========== -->
+<div class="instructie-wrap">
+  <div class="instructie">
+    <div style="font-size:18px;line-height:1;">💡</div>
+    <div>
+      <strong>Hoe werkt dit?</strong>
+      Kies jouw fase en klik op je rol om de bijbehorende reflectievragen, concrete acties en uitdagingen te zien. Gebruik deze kaarten als vertrekpunt voor het groepsgesprek. Denk na: welke kansen laat jij nu liggen — en hoe pak je ze?
+    </div>
+  </div>
+</div>
+
+<!-- ========== MAIN ========== -->
+<main>
+
+  <!-- ========== FASE 1: VOORFASE ========== -->
+  <section class="fase-sectie f1 active" id="f1">
+    <div class="fase-header">
+      <div class="fase-num">01</div>
+      <div class="fase-info">
+        <h2>Voorfase</h2>
+        <p>De voorfase is het moment waarop ambities worden geformuleerd en kaders worden gesteld. Hier worden de grondslagen gelegd voor een duurzame, natuurinclusieve gebiedsontwikkeling — of juist niet. Wie bepaalt de spelregels, en hoe zorg je dat natuur een vanzelfsprekend onderdeel wordt van het programma van eisen?</p>
+      </div>
+    </div>
+
+    <div class="rollen-grid">
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🏢</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Ontwikkelaar</div>
+            <div class="rol-label">Voorfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Welke ambities op het gebied van natuurinclusiviteit stel jij al vast vóórdat er één schets is gemaakt?</li>
+            <li>Hoe zorg jij dat natuurinclusiviteit niet alleen een "nice-to-have" is, maar een harde eis in het programma van eisen?</li>
+            <li>Welke ecosysteemdiensten (waterberging, verkoeling, biodiversiteit) kun jij al in de verkenningsfase meenemen als businesscase?</li>
+            <li>Met welke partijen — ecologen, bewoners, terreinbeheerders — zit jij al in gesprek voordat de planvorming start?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Ecologisch haalbaarheidsonderzoek laten uitvoeren</li>
+            <li>BREEAM-NL of GPR als richtlijn opnemen</li>
+            <li>Biodiversiteitsmonitor als KPI definiëren</li>
+            <li>Samenwerking zoeken met lokaal landschapsarchitect</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Rendementsdenken versus langetermijninvestering. Hoe overtuig jij investeerders en aandeelhouders dat natuur een financieel voordeel oplevert — ook zonder directe subsidie?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🏛️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Lokale Overheid</div>
+            <div class="rol-label">Voorfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe verankert jouw gemeente natuurinclusiviteit in bestemmingsplannen en omgevingsvisies vóórdat een locatie op de markt gaat?</li>
+            <li>Welke grondposities en convenanten kun jij inzetten om ontwikkelaars te verplichten tot groenambities?</li>
+            <li>Hoe betrek jij buurtbewoners en groene organisaties al in de initiatieffase bij de planontwikkeling?</li>
+            <li>Welke lokale ecologische waarden zijn er al aanwezig die beschermd of versterkt moeten worden?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Groene minimumeisen opnemen in tender</li>
+            <li>Participatietraject starten met bewoners</li>
+            <li>Ecologische atlas van de gemeente opstellen</li>
+            <li>Subsidiekaders voor groen-blauw opstellen</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Woningbouwopgave versus groene ambities. Hoe houd jij vast aan hoge natuurstandaarden wanneer er druk is om snel te bouwen en budgetten krap zijn?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">⚖️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Rijksoverheid</div>
+            <div class="rol-label">Voorfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe maak jij nationale doelstellingen voor biodiversiteit en klimaatadaptatie concreet voor lokale gebiedsontwikkeling?</li>
+            <li>Welke wetgeving of nationale kaders ontbreken nog om natuurinclusiviteit wettelijk te verankeren?</li>
+            <li>Hoe zorg jij voor een gelijk speelveld, zodat alle gemeenten en ontwikkelaars aan dezelfde groene minimale eisen voldoen?</li>
+            <li>Welke stimuleringsmaatregelen en fondsen kun jij inzetten om natuur-inclusieve gebiedsontwikkeling financieel aantrekkelijk te maken?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Natuurinclusiviteit verankeren in Omgevingswet</li>
+            <li>Nationaal subsidieloket groen bouwen</li>
+            <li>Kennisprogramma voor gemeenten opzetten</li>
+            <li>Rapportageverplichting biodiversiteit bij nieuwbouw</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Regelgeving die innovatie afdwingt zonder gemeenten te overbelasten. Hoe bied jij kaders én ruimte voor lokaal maatwerk?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">✏️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Ontwerper</div>
+            <div class="rol-label">Voorfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe breng jij ecologische analyse — bodemtype, waterpeil, aanwezige flora en fauna — in als vertrekpunt van het ontwerp?</li>
+            <li>Hoe vertaal jij biodiversiteitsdoelstellingen naar ruimtelijke kansen in de verkenningsfase?</li>
+            <li>Welke ontwerpprincipes gebruik jij om 'natuur als infrastructuur' te verbeelden voor opdrachtgevers en politiek?</li>
+            <li>Hoe overtuig jij een opdrachtgever om extra budget vrij te maken voor groen-blauwe inrichting al in de initiatieffase?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Ecologisch onderlegger maken als ontwerpbasis</li>
+            <li>Nature-based solutions visueel uitwerken</li>
+            <li>Samenwerken met ecoloog in vroeg stadium</li>
+            <li>Referentieprojecten tonen als overtuigingsmiddel</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Opdrachtgever heeft nog geen ecologische ambitie. Hoe positioneer jij jezelf als adviseur en pleitbezorger voor natuur, zonder jouw opdracht te verliezen?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🔍</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Adviseurs</div>
+            <div class="rol-label">Voorfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe zorg jij dat jouw ecologische of strategische advies al in de vroegste planvorming wordt meegenomen, en niet pas achteraf als toets?</li>
+            <li>Welke kennisleemtes signaleer jij bij opdrachtgevers rondom natuurinclusiviteit, en hoe vul jij die actief in?</li>
+            <li>Hoe breng jij de ecologische potentie van een locatie — bodem, water, aanwezige soorten — overtuigend in kaart voor niet-specialisten?</li>
+            <li>Op welke manier positioneer jij natuur als kans en meerwaarde in plaats van als wettelijke verplichting of kostenpost?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Quick scan ecologische kansen opstellen</li>
+            <li>Stakeholdersessie organiseren over groenambities</li>
+            <li>Biodiversiteitsstreefbeelden visueel maken</li>
+            <li>Kennisdeling faciliteren tussen partijen</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Jouw advies is waardevol, maar vrijblijvend. Hoe zorg jij dat jouw aanbevelingen over natuurinclusiviteit daadwerkelijk worden overgenomen en niet verdwijnen in een la?
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========== FASE 2: ONTWIKKEL & REALISEER ========== -->
+  <section class="fase-sectie f2" id="f2">
+    <div class="fase-header">
+      <div class="fase-num">02</div>
+      <div class="fase-info">
+        <h2>Ontwikkel- &amp; Realiseerfase</h2>
+        <p>In deze fase worden plannen omgezet in ontwerpen en vervolgens in fysieke werkelijkheid. Natuur kan hier worden ingepland, maar ook worden weggesneden wanneer er bezuinigd wordt. Welke afwegingen maak jij? En hoe zorg jij dat de oorspronkelijke groene ambities ook daadwerkelijk worden gebouwd?</p>
+      </div>
+    </div>
+
+    <div class="rollen-grid">
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🏢</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Ontwikkelaar</div>
+            <div class="rol-label">Ontwikkel- &amp; Realiseerfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe voorkom jij dat natuur-inclusieve elementen als eerste worden geschrapt bij budgetoverschrijding of planwijzigingen?</li>
+            <li>Welke contractuele afspraken maak jij met aannemers en onderaannemers om groene kwaliteit te borgen in de uitvoeringsfase?</li>
+            <li>Op welke momenten vraag jij een ecoloog of landschapsarchitect om de plannen te toetsen en bij te sturen?</li>
+            <li>Hoe zorg jij dat de biodiversiteitsambities van het plan ook daadwerkelijk worden aangelegd — en niet alleen op papier bestaan?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Groen-blauw als contractvereiste aannemer</li>
+            <li>Ecologisch toezichthouder aanstellen op bouwplaats</li>
+            <li>Nestplaatsen en faunapassages standaard opnemen</li>
+            <li>Tussentijdse meting biodiversiteitsambities</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            De bouwplaats is een vijandige omgeving voor natuur. Hoe bescherm jij aanwezige soorten en streef jij toch naar planning en kostenefficiëntie?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🏛️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Lokale Overheid</div>
+            <div class="rol-label">Ontwikkel- &amp; Realiseerfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe gebruik jij vergunningverlening en bestemmingsplan als instrument om natuurinclusieve bouw af te dwingen?</li>
+            <li>Welke toezichtmechanismen zet jij in om te controleren of afgesproken groenambities ook worden uitgevoerd?</li>
+            <li>Hoe stem jij de aanleg van openbaar groen af op de private groenelementen van het project?</li>
+            <li>Hoe betrek jij groenbeheerders al tijdens de bouwfase, zodat onderhoud later geborgd is?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Groentoets opnemen in vergunningstraject</li>
+            <li>Handhaving op groennormen in bouwfase</li>
+            <li>Openbare ruimte aansluiten op privaat groen</li>
+            <li>Vroeg overleg met groenbeheer gemeente</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Capaciteitsgebrek bij handhaving en vergunningverlening. Hoe zorg jij toch dat groene afspraken worden nagekomen, met beperkte menskracht?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">⚖️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Rijksoverheid</div>
+            <div class="rol-label">Ontwikkel- &amp; Realiseerfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe zorg jij dat Wet Natuurbescherming en andere wetgeving de aannemer en ontwikkelaar effectief beschermt én aanspoort tot groen bouwen?</li>
+            <li>Welke normen en meetmethoden voor biodiversiteit in de bouwfase wil jij nationaal standaardiseren?</li>
+            <li>Hoe draag jij bij aan kennisdeling over succesvolle natuur-inclusieve bouwtechnieken?</li>
+            <li>Op welke manier stimuleer jij innovaties in bouwmaterialen die bijdragen aan biodiversiteit (bv. mosblokken, vleermuisstenen)?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Nationaal kennisplatform groene bouwpraktijk</li>
+            <li>Subsidie voor innovatieve groene bouwmaterialen</li>
+            <li>Eenduidige biodiversiteitsmeting standaardiseren</li>
+            <li>Pilots met circulair groen bouwen faciliteren</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Nationale kaders versus lokale uitvoering. Hoe voorkom jij dat nationale natuur-eisen op gemeentelijk niveau worden omzeild of afgezwakt?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">✏️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Ontwerper</div>
+            <div class="rol-label">Ontwikkel- &amp; Realiseerfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe ontwerp jij groen-blauwe elementen zo robuust dat ze niet makkelijk worden weggesneden bij bezuinigingen?</li>
+            <li>Welke materialen, vormen en verbindingen in jouw ontwerp dragen actief bij aan biodiversiteit (habitats, corridors, nesten)?</li>
+            <li>Hoe begeleid jij de uitvoering om te garanderen dat het ontworpen groen ook correct wordt aangelegd?</li>
+            <li>Hoe ontwerp jij voor beheersbaarheid — zodat het groen op de lange termijn levensvatbaar blijft met beperkt onderhoud?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Ecologische verbindingen integreren in plattegrond</li>
+            <li>Groen verankeren in constructief ontwerp</li>
+            <li>Directievoering met focus op groen kwaliteitsbehoud</li>
+            <li>As-built documentatie van groene elementen</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Jouw ontwerp is mooi op papier — maar de aannemer voert het anders uit. Hoe houd jij grip op de groene kwaliteit in de bouwuitvoering?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🔍</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Adviseurs</div>
+            <div class="rol-label">Ontwikkel- &amp; Realiseerfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe monitor jij tijdens de ontwerpfase of de natuur-inclusieve ambities uit de voorfase nog steeds worden nageleefd?</li>
+            <li>Welke rol speel jij als onafhankelijk adviseur wanneer een opdrachtgever wil bezuinigen op groene elementen?</li>
+            <li>Hoe vertaal jij ecologische eisen naar concrete bestekken, tekeningen en bouwtechnische specificaties die aannemers begrijpen?</li>
+            <li>Hoe begeleid jij het bouwteam bij het nemen van beslissingen die natuur raken — denk aan timing van bouwfasen en soortenmanagement?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Ecologisch werkprotocol opstellen voor bouwfase</li>
+            <li>Toetsing ontwerp aan biodiversiteitsdoelen</li>
+            <li>Training bouwteam over natuur-inclusief bouwen</li>
+            <li>Groene elementen vastleggen in bestek en contract</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            De bouwdruk is hoog en jouw ecologische bezwaren voelen als vertraging. Hoe houd jij als adviseur stand zonder de samenwerking te beschadigen?
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ========== FASE 3: GEBRUIKERSFASE ========== -->
+  <section class="fase-sectie f3" id="f3">
+    <div class="fase-header">
+      <div class="fase-num">03</div>
+      <div class="fase-info">
+        <h2>Gebruikersfase</h2>
+        <p>Het gebied is opgeleverd — maar de natuur moet nog groeien en gedijen. De gebruikersfase bepaalt of natuur echt wortel schiet of langzaam verdwijnt door slecht beheer, gebrek aan eigenaarschap of veranderende prioriteiten. Wie draagt zorg voor het groen, en hoe maak jij van bewoners en gebruikers actieve partners?</p>
+      </div>
+    </div>
+
+    <div class="rollen-grid">
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🏢</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Ontwikkelaar</div>
+            <div class="rol-label">Gebruikersfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Welke verantwoordelijkheid draag jij als ontwikkelaar ná oplevering voor de instandhouding van natuur-inclusieve elementen?</li>
+            <li>Hoe borg jij financiering voor langdurig groenbeheer — denk aan VvE's, erfpacht of groenfondsen?</li>
+            <li>Hoe zorg jij dat toekomstige bewoners en gebruikers weten waarom het groen er is en hoe ze het kunnen ondersteunen?</li>
+            <li>Hoe meet jij na oplevering of de biodiversiteitsambities daadwerkelijk worden gehaald?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Groenfonds opzetten via VvE of erfpacht</li>
+            <li>Bewonershandleiding natuur-inclusief wonen</li>
+            <li>Monitoring biodiversiteit na oplevering</li>
+            <li>10-jarige beheerovereenkomst met groenpartij</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Na oplevering is jouw financieel belang weg — maar de natuur heeft je nog hard nodig. Hoe creëer jij eigenaarschap bij bewoners zonder jouw betrokkenheid als lifeline?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🏛️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Lokale Overheid</div>
+            <div class="rol-label">Gebruikersfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe organiseert jouw gemeente het langdurige beheer van openbaar groen op een manier die biodiversiteit ondersteunt?</li>
+            <li>Welke rol spelen bewoners, scholen en lokale organisaties in het beheer en de monitoring van natuur in de wijk?</li>
+            <li>Hoe stem jij gemeentelijk groenbeheer af op het private groen van woningcorporaties en VvE's?</li>
+            <li>Hoe communiceer jij met bewoners over het belang van natuur in hun directe leefomgeving?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Ecologisch beheerplan voor openbaar groen</li>
+            <li>Buurtprogramma voor adoptie groen</li>
+            <li>Wijkmonitor biodiversiteit instellen</li>
+            <li>Samenwerking met IVN of lokale groenclub</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Bezuinigingen op groenbeheer zijn verleidelijk. Hoe verdedig jij het groenbeheerbudget wanneer andere beleidsprioriteiten het opeisen?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">⚖️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Rijksoverheid</div>
+            <div class="rol-label">Gebruikersfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe verplicht of stimuleer jij op nationaal niveau het monitoren van biodiversiteit in bestaande wijken en gebieden?</li>
+            <li>Welke nationale programma's of fondsen ondersteunen gemeenten bij het langdurig in stand houden van groene kwaliteit?</li>
+            <li>Hoe zorg jij dat kennis over succesvolle natuur-inclusieve wijken wordt gedeeld en opgeschaald?</li>
+            <li>Hoe integreer jij de gebruikersfase in een bredere nationale biodiversiteitsstrategie?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Nationale monitor stadsnatuur opzetten</li>
+            <li>Deltaplan Biodiversiteitsherstel versterken</li>
+            <li>Rijksfonds voor groenbeheer gemeenten</li>
+            <li>Kennisbank groene wijken online</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Biodiversiteitsdoelstellingen zijn langetermijn — maar politieke cycli zijn kort. Hoe verander jij natuur-inclusief beheer in een breed gedragen, bestendige beleidsprioriteit?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">✏️</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Ontwerper</div>
+            <div class="rol-label">Gebruikersfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe evalueer jij na oplevering of jouw ontwerp daadwerkelijk bijdraagt aan biodiversiteit — en wat doe jij met die kennis?</li>
+            <li>Hoe ontwerp jij ruimtes die bewoners uitnodigen om zelf bij te dragen aan natuur — zoals volkstuinen, geveltuinen of insectenhotels?</li>
+            <li>Welke ontwerpprincipes gebruik jij om natuur adaptief te laten groeien, ook als het gebruik van een gebied verandert?</li>
+            <li>Hoe draag jij bij aan de overdracht van jouw ecologische kennis aan beheerders en bewoners na oplevering?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Post-occupancy evaluatie uitvoeren</li>
+            <li>Beheerhandboek met ecologische toelichting</li>
+            <li>Ontwerp voor bewonersparticipatie in groen</li>
+            <li>Flexibel groenontwerp voor toekomstig gebruik</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Jouw ontwerpopdracht eindigt bij oplevering — maar natuur heeft een langere tijdshorizon. Hoe ontwerp jij voor 50 jaar in plaats van voor de openingsceremonie?
+          </div>
+        </div>
+      </article>
+
+      <article class="rol-kaart">
+        <div class="rol-kaart-header" onclick="toggle(this)">
+          <div class="rol-icon">🔍</div>
+          <div class="rol-meta">
+            <div class="rol-naam">Adviseurs</div>
+            <div class="rol-label">Gebruikersfase</div>
+          </div>
+          <button class="toggle-btn" onclick="event.stopPropagation();toggle(this);">Bekijk kaart</button>
+        </div>
+        <div class="rol-kaart-body">
+          <div class="sectie-label">Reflectievragen</div>
+          <ul class="vraag-lijst">
+            <li>Hoe zet jij na oplevering een monitoringssysteem op waarmee de ecologische ontwikkeling van het gebied structureel wordt bijgehouden?</li>
+            <li>Welke aanbevelingen doe jij aan beheerders om natuur-inclusieve elementen op de juiste manier te onderhouden zonder de biodiversiteit te schaden?</li>
+            <li>Hoe help jij bewoners en gebruikers om de aanwezige natuur te begrijpen, te waarderen en actief te beschermen?</li>
+            <li>Wanneer en hoe sla jij alarm als de natuur-inclusieve kwaliteit van een gebied achteruitgaat — en bij wie?</li>
+          </ul>
+          <div class="sectie-label">Concrete acties</div>
+          <ul class="actie-lijst">
+            <li>Biodiversiteitsmonitor inrichten na oplevering</li>
+            <li>Beheeradvies op maat voor groenbeheerders</li>
+            <li>Bewonersworkshop natuur in de wijk</li>
+            <li>Jaarlijkse ecologische rapportage opstellen</li>
+          </ul>
+          <div class="sectie-label">Uitdaging</div>
+          <div class="uitdaging-box">
+            <strong>⚡ Spanningsveld</strong>
+            Na oplevering verdwijnt de aandacht voor natuur snel. Hoe blijf jij als adviseur relevant en invloedrijk in een fase waarin niemand meer op jou zit te wachten?
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  Werksessie Natuurinclusieve Gebiedsontwikkeling · Dutch Young Developers 2026 · Valkenhorst · 20 young professionals · 3 groepen
+</footer>
+
+<script>
+  function toonFase(id, btn){
+    document.querySelectorAll('.fase-sectie').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.fase-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+
+    // canvas-tint volgt fase
+    document.body.classList.remove('fase-f1','fase-f2','fase-f3');
+    document.body.classList.add('fase-' + id);
+
+    window.scrollTo({top: document.querySelector('.instructie-wrap').offsetTop - 80, behavior:'smooth'});
+  }
+
+  function toggle(el){
+    const card = el.closest('.rol-kaart');
+    const body = card.querySelector('.rol-kaart-body');
+    const btn  = card.querySelector('.toggle-btn');
+    const open = body.classList.toggle('open');
+    btn.textContent = open ? 'Verberg kaart' : 'Bekijk kaart';
+  }
+</script>
+
+</body>
+</html>
